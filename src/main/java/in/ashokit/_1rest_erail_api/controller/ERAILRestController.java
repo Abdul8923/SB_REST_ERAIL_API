@@ -38,9 +38,10 @@ public class ERAILRestController {
      //Map containsKey() or get() used
     @GetMapping(
             value = "/tickets/{ticketId}",
-            consumes = {"application/xml","application/json"}
+            produces = {"application/xml","application/json"}
     )
     public Ticket getTicket( @PathVariable Integer ticketId){
+        System.out.println(ticketId);
         if(tickets.containsKey(ticketId)){
             return tickets.get(ticketId);
         }
